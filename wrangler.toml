@@ -1,0 +1,64 @@
+name = "inculcate-influencer-suite"
+main = "src/worker/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve built React SPA as static assets through the worker
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# D1 — primary OLTP store
+[[d1_databases]]
+binding = "DB"
+database_name = "inculcate-influencer"
+database_id = "0c5a44d3-44ce-4b6a-bb18-ebf2f86138b6"
+migrations_dir = "./migrations"
+
+# KV — sessions, rate-limits, ephemeral counters
+[[kv_namespaces]]
+binding = "KV"
+id = "0a4294c8d486440d8f2320a980950d29"
+
+# R2 — assets & chat attachments
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "inculcate-influencer-assets"
+
+# Durable Objects — community chat room (single global)
+[[durable_objects.bindings]]
+name = "CHAT_ROOM"
+class_name = "ChatRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
+
+[vars]
+APP_ENV = "dev"
+APP_BASE_URL = "http://localhost:8787"
+SESSION_COOKIE_DOMAIN = "localhost"
+ATTRIBUTION_WINDOW_DAYS = "30"
+COMMISSION_AMOUNT_INR = "50"
+SUBSCRIPTION_PRICE_INR = "90"
+MIN_PAYOUT_THRESHOLD_INR = "100"
+REFUND_CLAWBACK_DAYS = "7"
+TDS_PERCENTAGE = "5"
+TDS_THRESHOLD_INR = "15000"
+PAYOUT_RAIL = "razorpay_x"
+CHAT_PROVIDER = "durable_object"
+EMAIL_PROVIDER = "resend"
+# WhatsApp business number (E.164 without +). /r/:code → wa.me/<this>?text=hi+ref:CODE
+# Fill in your number before deploying — leave empty to fall back to /signup.
+WA_BIZ_NUMBER = "919641058218"
+
+# Secrets (set via `wrangler secret put NAME`):
+#   JWT_SECRET
+#   GOOGLE_OAUTH_CLIENT_ID
+#   GOOGLE_OAUTH_CLIENT_SECRET
+#   RAZORPAY_KEY_ID
+#   RAZORPAY_KEY_SECRET
+#   RAZORPAY_X_ACCOUNT_NUMBER
+#   RESEND_API_KEY
+#   EMAIL_FROM

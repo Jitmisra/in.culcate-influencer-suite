@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #232045;
+  --cream: #F7EAC2;
+  --cream-light: #FBF5E2;
+  --marigold: #FB7539;
+  --sun: #FFB517;
+  --leaf: #D4DF2A;
+  --sky: #26AEF5;
+  --lotus: #BB5CFF;
+
+  --radius: 14px;
+  --shadow-soft: 0 8px 24px rgba(35, 32, 69, 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: #FBF5E2;
+  background-image:
+    radial-gradient(at 18% 12%, rgba(251, 117, 57, 0.05) 0px, transparent 50%),
+    radial-gradient(at 82% 18%, rgba(187, 92, 255, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 88%, rgba(38, 174, 245, 0.05) 0px, transparent 50%);
+  color: var(--ink);
+}
+
+/* Subtle geometric brand pattern, scoped to login/marketing screens */
+.brand-pattern {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(251, 117, 57, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(187, 92, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(38, 174, 245, 0.12), transparent 40%),
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 60px,
+      rgba(35, 32, 69, 0.025) 60px 61px
+    );
+}
+
+.font-display {
+  font-family: "Fredoka One", "Fredoka", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Brand gradient utilities */
+.bg-petal-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--marigold) 0%,
+    var(--sun) 25%,
+    var(--leaf) 50%,
+    var(--sky) 75%,
+    var(--lotus) 100%
+  );
+}
+
+.text-petal-gradient {
+  background: linear-gradient(135deg, var(--marigold), var(--lotus));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-warm-gradient {
+  background: linear-gradient(135deg, var(--marigold), var(--sun));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(35, 32, 69, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(35, 32, 69, 0.3); }
+
+/* Recharts colour overrides */
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(35, 32, 69, 0.15) !important;
+  background: #fff !important;
+}
+.recharts-tooltip-label { font-family: "Fredoka One", sans-serif; }
+
+/* Code/mono */
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
